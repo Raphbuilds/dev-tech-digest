@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101116">
+  <meta name="description" content="A fast, transcript-grounded digest of new AI and developer-tool videos.">
+  <title>Dev Tech Digest | Signal for builders</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/styles.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/" aria-label="Dev Tech Digest home"><span class="brand-mark">D<span>·</span></span><span>dev<span class="brand-light">tech</span>digest</span></a>
+    <nav><a href="#latest">Latest</a><a href="#how-it-works">How it works</a><a class="github-link" href="https://github.com/" target="_blank" rel="noreferrer">Source <span aria-hidden="true">↗</span></a></nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="live-dot"></span> YOUR SIGNAL, WITHOUT THE SCROLL</div>
+        <h1>Stay curious.<br><span class="typewriter" aria-label="Skip the noise."><span class="typewriter-text" aria-hidden="true">Skip the noise.</span></span></h1>
+        <p>Fresh ideas from the people building AI and developer tools, summarized from video captions, not guessed from a title.</p>
+        <a class="hero-cta" href="#latest">Explore the digest <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div><div class="orbit orbit-three"></div>
+        <div class="core"><span>DEV</span><b>✳</b><span>TECH</span></div>
+        <span class="float-chip chip-ai">AI MODELS</span><span class="float-chip chip-mcp">MCP</span><span class="float-chip chip-tools">DEV TOOLS</span>
+      </div>
+      <div class="hero-meta"><span>Built for curious developers</span><span>Updated every 6 hours <i>·</i> Transcript-grounded summaries</span></div>
+    </section>
+
+    <section class="metrics" aria-label="Digest overview">
+      <article><span class="metric-icon">▤</span><div><b id="metric-videos">0</b><span>summaries</span></div></article>
+      <article><span class="metric-icon">◷</span><div><b id="metric-updated">Checking</b><span>latest video</span></div></article>
+      <article><span class="metric-icon">◎</span><div><b id="metric-channels">6</b><span>channels tracked</span></div></article>
+      <div class="status-pill" id="system-status" role="status"><span class="status-dot"></span><span>Connecting to digest…</span></div>
+    </section>
+
+    <section class="digest-section" id="latest">
+      <div class="section-heading">
+        <div><div class="eyebrow">THE LATEST</div><h2>Developer video digest</h2><p>Useful context in a couple of minutes. Watch the original when it earns your time.</p></div>
+        <button class="refresh-button" id="refresh-button" type="button" aria-label="Refresh digest"><span aria-hidden="true">↻</span><span class="refresh-label">Refresh</span></button>
+      </div>
+      <div class="filters">
+        <label class="search-box"><span aria-hidden="true">⌕</span><input id="search-input" type="search" placeholder="Search videos, tools, topics…" autocomplete="off"></label>
+        <label class="select-wrap"><span class="sr-only">Filter by topic</span><select id="topic-filter"><option>All topics</option></select></label>
+        <label class="select-wrap"><span class="sr-only">Filter by channel</span><select id="channel-filter"><option value="">All channels</option></select></label>
+      </div>
+      <div class="results-line"><span id="results-count">Loading digest</span><span>Newest first <b>↓</b></span></div>
+      <div class="digest-grid" id="digest-grid" aria-live="polite" aria-busy="true">
+        <article class="skeleton-card"><div class="skeleton thumb"></div><div class="skeleton body-line"></div><div class="skeleton body-line short"></div><div class="skeleton body-line"></div></article>
+        <article class="skeleton-card"><div class="skeleton thumb"></div><div class="skeleton body-line"></div><div class="skeleton body-line short"></div><div class="skeleton body-line"></div></article>
+        <article class="skeleton-card"><div class="skeleton thumb"></div><div class="skeleton body-line"></div><div class="skeleton body-line short"></div><div class="skeleton body-line"></div></article>
+      </div>
+      <button class="load-more" id="load-more" type="button" hidden>Load more videos <span aria-hidden="true">↓</span></button>
+    </section>
+
+    <section class="how-section" id="how-it-works">
+      <div class="eyebrow">SMALL PIPELINE. CLEAR SIGNAL.</div>
+      <h2>From video to <span>useful.</span></h2>
+      <div class="steps">
+        <article><span class="step-number">01</span><h3>Find</h3><p>Channel feeds are checked automatically every six hours. New video IDs are deduplicated before work begins.</p></article>
+        <article><span class="step-number">02</span><h3>Understand</h3><p>Available English captions are summarized by Gemini into a TL;DR, key points, named tools and one topic tag.</p></article>
+        <article><span class="step-number">03</span><h3>Decide</h3><p>Scan the takeaways, search topics or tools, then jump to the original video when it looks worth your time.</p></article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><a class="brand" href="/"><span class="brand-mark small-mark">D<span>·</span></span><span>dev<span class="brand-light">tech</span>digest</span></a><span>Built for builders. Summaries grounded in captions.</span><a href="https://github.com/" target="_blank" rel="noreferrer">View source ↗</a></footer>
+</body>
+</html>
