@@ -239,6 +239,7 @@ def main():
             base = {
                 **video,
                 "status": "pending",
+                "topic": "Other",
                 "failure_reason": None,
                 "attempt_count": attempt_count + 1,
                 "updated_at": datetime.now(timezone.utc).isoformat(),

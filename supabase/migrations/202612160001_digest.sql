@@ -12,7 +12,7 @@ create table if not exists public.digest_videos (
   tldr text,
   key_points jsonb not null default '[]'::jsonb,
   tools jsonb not null default '[]'::jsonb,
-  topic text not null default 'other'
+  topic text not null default 'Other'
     check (topic in ('AI models','AI coding tools','MCP','Frameworks','Developer tools','Other')),
   status text not null default 'pending'
     check (status in ('pending','summarized','needs_transcript','failed')),
