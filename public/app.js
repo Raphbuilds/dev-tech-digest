@@ -64,8 +64,14 @@
     image.loading = "lazy";
     image.referrerPolicy = "no-referrer";
     image.addEventListener("error", () => { image.hidden = true; });
+    const thumbnailLink = make("a", "thumbnail-link");
+    thumbnailLink.href = video.video_url;
+    thumbnailLink.target = "_blank";
+    thumbnailLink.rel = "noopener noreferrer";
+    thumbnailLink.setAttribute("aria-label", `Watch ${video.title} on YouTube`);
     const watchTime = make("span", "watch-time", "▶ WATCH");
-    thumbWrap.append(image, watchTime);
+    thumbnailLink.append(image, watchTime);
+    thumbWrap.append(thumbnailLink);
 
     const content = make("div", "card-content");
     const meta = make("div", "card-meta");
