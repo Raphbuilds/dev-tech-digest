@@ -111,9 +111,7 @@
 
   const updateMetrics = () => {
     document.getElementById("metric-videos").textContent = String(allItems.length);
-    document.getElementById("metric-channels").textContent = String(
-      new Set(allItems.map((item) => item.channel_name)).size || 6,
-    );
+    document.getElementById("metric-channels").textContent = "6";
     document.getElementById("metric-updated").textContent = relativeTime(allItems[0]?.published_at);
   };
 
@@ -165,7 +163,7 @@
     channelFilter.replaceChildren(new Option("All channels", ""));
     topics.forEach((value) => topicFilter.add(new Option(value, value)));
     channels.forEach((value) => channelFilter.add(new Option(value, value)));
-    document.getElementById("metric-channels").textContent = String(channels.length || 6);
+    document.getElementById("metric-channels").textContent = "6";
   };
 
   async function fetchDigest() {
