@@ -15,3 +15,4 @@
 .orbit-three:after{animation-duration:35s}
 @keyframes orbit-glow{to{transform:rotate(1turn)}}
 @media(prefers-reduced-motion:reduce){.hero h1 .typewriter-text{width:auto;animation:none}.orbit:after{animation:none}}
+@media(max-width:620px){.video-card{display:block}.thumb-wrap{min-height:0;aspect-ratio:16/9}.video-thumb{height:auto;min-height:0;aspect-ratio:16/9}}
