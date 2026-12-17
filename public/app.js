@@ -86,7 +86,7 @@
     });
     const footer = make("div", "card-footer");
     footer.append(
-      make("span", "", "CAPTION-GROUNDED"),
+      make("span", "", "SOURCE-GROUNDED"),
       (() => {
         const link = make("a", "watch-link", "Watch original ↗");
         link.href = video.video_url;

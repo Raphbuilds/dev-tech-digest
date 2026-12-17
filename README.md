@@ -1,10 +1,10 @@
 # Dev Tech Digest
 
 A one-page, mobile-friendly digest of new AI and developer-tool YouTube videos.
-It checks six configurable channels, obtains public English captions, asks
-Gemini for a concise, transcript-grounded summary, and publishes completed
-summaries newest first. Developers can scan a TL;DR, key points and named
-tools, then open the source video.
+It checks six configurable channels, summarizes videos using available English
+captions or Gemini's official public-YouTube-video input when captions cannot
+be retrieved, and publishes completed summaries newest first. Developers can
+scan a TL;DR, key points and named tools, then open the source video.
 
 ## Architecture
 
@@ -12,7 +12,8 @@ tools, then open the source video.
 GitHub Actions (every 6 hours / manual run)
   -> YouTube channel RSS feeds (no YouTube API key or quota)
   -> public captions (youtube-transcript-api)
-  -> Gemini structured summary (server-side API key)
+  -> Gemini video understanding fallback for public YouTube URLs
+  -> validated Gemini summary (server-side API key)
   -> Supabase Postgres (unique video_id; service role only)
   -> Netlify Function (public read-only summaries)
   -> responsive digest UI (search, topic/channel filters, YouTube links)
@@ -45,13 +46,14 @@ second time.
 ## AI summary and quality controls
 
 The worker supplies the title, channel and a bounded transcript excerpt to
-Gemini. The prompt treats caption text as untrusted data and explicitly
-instructs the model not to invent tools, versions, benchmarks or releases. It
-asks for one sentence of TL;DR, 3–5 key points, only explicitly named products,
-and one controlled topic label. The worker validates the JSON shape and stores
-only summaries that pass validation. This is a useful safeguard, not a
-guarantee that a model can never make a mistake; follow the linked video for
-important details.
+Gemini when public English captions are available. When caption retrieval is
+blocked or unavailable, it passes the public YouTube URL to Gemini's video
+understanding API. Both prompts treat source content as untrusted and instruct
+the model not to invent tools, versions, benchmarks or releases. The worker
+requires one sentence of TL;DR, 3–5 key points, explicitly named products, and
+one controlled topic label. It validates the JSON shape and stores only
+summaries that pass validation. This is a safeguard, not a guarantee; reviewers
+should follow the linked video for important details.
 
 ## Limits and failure handling
 
@@ -59,7 +61,12 @@ important details.
   feed is logged; other feeds continue. If every feed fails, the workflow
   exits unsuccessfully so GitHub Actions shows the failure.
 - **No captions / blocked captions:** do not ask the model to guess from a
-  title. Store a `needs_transcript` status and show no fabricated summary.
+  title. Fall back to Gemini's documented public YouTube video input and
+  summarize the video's audio and visuals. If that also fails, store a failed
+  status and show no fabricated summary.
+- **Video-model quota:** Gemini's free tier documents an eight-hour daily
+  YouTube-video processing limit. The worker caps candidates per run and logs
+  provider failures; check current model quotas before deployment.
 - **Gemini 429:** retry briefly with exponential backoff; then store a
   `failed` status and expose the issue in the workflow logs for a later retry.
 - **Malformed/unsafe model output:** validate the required JSON fields, topic
@@ -109,7 +116,8 @@ Optional GitHub Actions **variables**:
 
 | Variable | Default | Purpose |
 |---|---|---|
-| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini model name |
+| `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini text summary model |
+| `GEMINI_VIDEO_MODEL` | `gemini-4-hydrogen` | Gemini model for public video fallback |
 | `MAX_VIDEOS_PER_RUN` | `8` | Candidate cap, clamped to 1–20 |
 
 YouTube RSS discovery uses no API key. The optional `YOUTUBE_API_KEY` in the
