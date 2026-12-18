@@ -7,7 +7,7 @@
   const resultsCount = document.getElementById("results-count");
   const refreshButton = document.getElementById("refresh-button");
   const loadMore = document.getElementById("load-more");
-  const pageSize = 9;
+  const pageSize = 5;
   let allItems = [];
   let visibleItems = [];
   let shown = pageSize;
