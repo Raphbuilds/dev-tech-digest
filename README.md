@@ -160,11 +160,11 @@ worker does not read it.
    layout. Verify the scheduled workflow is enabled and succeeds again within
    the next six-hour interval.
 
-The workspace provides the ready-to-push source; no public GitHub repository,
-live Netlify URL, API credential, or provider permission was supplied with
-this brief. Do not claim a live deployment until those steps have actually
-completed. Public summaries will appear after the first successful scheduled
-or manually triggered worker run.
+The source is available in the [public GitHub repository](https://github.com/Raphbuilds/dev-tech-digest),
+and the [live digest app](https://dev-tech-digest.netlify.app/) is deployed on Netlify.
+Follow the setup steps above to deploy it to another account. Automatic fetching
+depends on GitHub Actions secrets and third-party feed/model availability; see
+[Limits and failure handling](#limits-and-failure-handling) for details.
 
 ## AI tools used
 
