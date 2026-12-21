@@ -15,7 +15,7 @@ GitHub Actions (every 6 hours / manual run)
   -> Gemini video understanding fallback for public YouTube URLs
   -> validated Gemini summary (server-side API key)
   -> Supabase Postgres (unique video_id; service role only)
-  -> Netlify Function (public read-only summaries)
+  -> Netlify Edge Function (server-rendered HTML) + Netlify Function (data API)
   -> responsive digest UI (search, topic/channel filters, YouTube links)
 ```
 
@@ -67,12 +67,12 @@ should follow the linked video for important details.
 - **Video-model quota:** Gemini's free tier documents an eight-hour daily
   YouTube-video processing limit. The worker caps candidates per run and logs
   provider failures; check current model quotas before deployment.
-- **Gemini 429:** retry briefly with exponential backoff; then store a
+- **Gemini 429:** defer reset-aware 429s without immediate retries; retry failures on later runs, allowing four attempts and a 24-hour cooldown once capped. Log the
   `failed` status and expose the issue in the workflow logs for a later retry.
 - **Malformed/unsafe model output:** validate the required JSON fields, topic
   and 3–5 key points before publishing. Failed validation is not shown as a
   completed summary.
-- **Quota or rate limits:** process a maximum of eight candidates per run by
+- **Quota or rate limits:** process a maximum of four candidates per run by
   default (configurable to 1–20 with the `MAX_VIDEOS_PER_RUN` Actions
   variable). Review GitHub Actions and Gemini quotas; do not assume the free
   tier is unlimited.
@@ -118,7 +118,7 @@ Optional GitHub Actions **variables**:
 |---|---|---|
 | `GEMINI_MODEL` | `gemini-2.5-flash` | Gemini text summary model |
 | `GEMINI_VIDEO_MODEL` | `gemini-4-hydrogen` | Gemini model for public video fallback |
-| `MAX_VIDEOS_PER_RUN` | `8` | Candidate cap, clamped to 1–20 |
+| `MAX_VIDEOS_PER_RUN` | `4` | Candidate cap, clamped to 1–20 |
 
 YouTube RSS discovery uses no API key. The optional `YOUTUBE_API_KEY` in the
 example file is reserved for a future YouTube Data API feature; the current
