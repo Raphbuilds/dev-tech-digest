@@ -23,9 +23,9 @@ TOPICS = {"AI models", "AI coding tools", "MCP", "Frameworks", "Developer tools"
 MODEL = os.getenv("GEMINI_MODEL") or "gemini-2.5-flash"
 VIDEO_MODEL = os.getenv("GEMINI_VIDEO_MODEL") or "gemini-4-hydrogen"
 try:
-    MAX_PER_RUN = max(1, min(int(os.getenv("MAX_VIDEOS_PER_RUN") or "8"), 20))
+    MAX_PER_RUN = max(1, min(int(os.getenv("MAX_VIDEOS_PER_RUN") or "4"), 20))
 except ValueError:
-    MAX_PER_RUN = 8
+    MAX_PER_RUN = 4
 HEADERS = {"User-Agent": "DevTechDigest/1.0 (scheduled research digest)"}
 
 
@@ -46,7 +46,7 @@ def request_json(url, *, method="GET", headers=None, payload=None, retries=2):
                 return json.loads(body) if body else None
         except urllib.error.HTTPError as error:
             body = error.read().decode("utf-8", errors="replace")
-            if error.code == 429 and attempt < retries:
+            if error.code == 429 and attempt < retries and "retry in" not in body.lower():
                 time.sleep(2 ** attempt)
                 continue
             raise WorkerError(f"HTTP {error.code}: {body[:240]}") from error
@@ -293,7 +293,7 @@ def main():
                 skipped += 1
                 continue
             attempt_count = int((previous or {}).get("attempt_count") or 0)
-            if attempt_count >= 4:
+            if attempt_count >= 4 and previous and previous.get("updated_at") and (datetime.now(timezone.utc) - datetime.fromisoformat(previous["updated_at"].replace("Z", "+00:00"))).total_seconds() < 86400:
                 skipped += 1
                 continue
             attempted += 1
