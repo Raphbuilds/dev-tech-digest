@@ -14,3 +14,8 @@
   for = "/api/*"
   [headers.values]
     Cache-Control = "public, max-age=60, stale-while-revalidate=300"
+
+
+[[edge_functions]]
+function = "digest-renderer"
+path = "/"
